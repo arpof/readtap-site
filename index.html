@@ -105,7 +105,7 @@
     letter-spacing: -0.02em;
   }
   .nav-brand span { color: var(--green); }
-  .nav-links { display: flex; gap: 32px; }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
   .nav-links a {
     font-size: 14px;
     font-weight: 500;
@@ -113,6 +113,7 @@
     text-decoration: none;
     transition: color 0.3s;
     letter-spacing: 0.01em;
+    line-height: 1;
   }
   .nav-links a:hover { color: var(--green); }
 
@@ -473,7 +474,28 @@
   }
 
   @media (max-width: 480px) {
-    .nav-links { display: none; }
+    .nav-links a { display: none; }
+    .nav-links .lang-toggle { display: inline-flex; }
+  }
+
+  /* ============ LANG TOGGLE ============ */
+  .lang-toggle {
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--green);
+    background: var(--green-light);
+    border: 1px solid rgba(30,173,97,0.12);
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.3s;
+    line-height: 1;
+    vertical-align: middle;
+  }
+  .lang-toggle:hover {
+    background: var(--green);
+    color: #fff;
   }
 </style>
 </head>
@@ -483,25 +505,26 @@
 <nav>
   <a href="#" class="nav-brand">Read<span>Tap</span></a>
   <div class="nav-links">
-    <a href="#how">How it Works</a>
-    <a href="#features">Features</a>
-    <a href="#support">Support</a>
-    <a href="#privacy">Privacy</a>
+    <a href="#how" data-en="How it Works" data-kr="사용법">How it Works</a>
+    <a href="#features" data-en="Features" data-kr="기능">Features</a>
+    <a href="#support" data-en="Support" data-kr="지원">Support</a>
+    <a href="#privacy" data-en="Privacy" data-kr="개인정보">Privacy</a>
+    <button class="lang-toggle" onclick="toggleLang()" aria-label="Switch language">KR</button>
   </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge">
+  <div class="hero-badge" data-en="Available on iOS" data-kr="iOS 출시">
     <span class="dot"></span>
-    Available on iOS
+    <span>Available on iOS</span>
   </div>
-  <h1>Read More.<br><span class="accent">Learn More.</span></h1>
-  <p class="hero-sub">Tap any word while reading. Meaning appears instantly. Your vocabulary builds itself.</p>
-  <p class="hero-sub-kr">읽다가 모르는 단어? 탭 한 번. 단어장은 자동으로.</p>
-  <a href="#" class="hero-cta">
+  <h1 data-en="Read More.<br><span class='accent'>Learn More.</span>" data-kr="읽으면서<br><span class='accent'>자동으로 외우다.</span>">Read More.<br><span class="accent">Learn More.</span></h1>
+  <p class="hero-sub" data-en="Tap any word while reading. Meaning appears instantly. Your vocabulary builds itself." data-kr="읽다가 모르는 단어? 탭 한 번이면 뜻이 바로. 단어장은 자동으로 만들어집니다.">Tap any word while reading. Meaning appears instantly. Your vocabulary builds itself.</p>
+  <p class="hero-sub-kr" data-en="" data-kr=""></p>
+  <a href="#" class="hero-cta" data-en="Download on the App Store" data-kr="App Store에서 다운로드">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-    Download on the App Store
+    <span>Download on the App Store</span>
   </a>
 </section>
 
@@ -509,25 +532,25 @@
 <section class="how-section" id="how">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-label">How it Works</p>
-      <h2 class="section-title">Three taps. Zero friction.</h2>
-      <p class="section-desc">Stop searching words separately. Stop copying into notes. Just read &mdash; ReadTap handles the rest.</p>
+      <p class="section-label" data-en="How it Works" data-kr="사용법">How it Works</p>
+      <h2 class="section-title" data-en="Three taps. Zero friction." data-kr="세 번 탭. 끊김 제로.">Three taps. Zero friction.</h2>
+      <p class="section-desc" data-en="Stop searching words separately. Stop copying into notes. Just read &mdash; ReadTap handles the rest." data-kr="단어 따로 검색하지 마세요. 노트에 옮기지 마세요. 그냥 읽으세요 &mdash; 나머지는 ReadTap이 합니다.">Stop searching words separately. Stop copying into notes. Just read &mdash; ReadTap handles the rest.</p>
     </div>
     <div class="steps-grid">
       <div class="step-card reveal">
         <div class="step-num">01</div>
-        <h3>Open any PDF</h3>
-        <p>Import your books, papers, or documents. ReadTap is your reader &mdash; built for learning.</p>
+        <h3 data-en="Open any PDF" data-kr="PDF 열기">Open any PDF</h3>
+        <p data-en="Import your books, papers, or documents. ReadTap is your reader &mdash; built for learning." data-kr="책, 논문, 문서를 가져오세요. ReadTap은 학습을 위한 리더입니다.">Import your books, papers, or documents. ReadTap is your reader &mdash; built for learning.</p>
       </div>
       <div class="step-card reveal">
         <div class="step-num">02</div>
-        <h3>Tap a word</h3>
-        <p>The meaning appears right on the page. No switching apps. No breaking your reading flow.</p>
+        <h3 data-en="Tap a word" data-kr="단어를 탭">Tap a word</h3>
+        <p data-en="The meaning appears right on the page. No switching apps. No breaking your reading flow." data-kr="뜻이 바로 페이지 위에 나타납니다. 앱 전환 없이. 흐름 끊김 없이.">The meaning appears right on the page. No switching apps. No breaking your reading flow.</p>
       </div>
       <div class="step-card reveal">
         <div class="step-num">03</div>
-        <h3>It's already saved</h3>
-        <p>Auto-save builds your vocabulary as you read. Flashcards are generated automatically.</p>
+        <h3 data-en="It's already saved" data-kr="이미 저장됐어요">It's already saved</h3>
+        <p data-en="Auto-save builds your vocabulary as you read. Flashcards are generated automatically." data-kr="자동 저장으로 읽는 동안 단어장이 만들어집니다. 플래시카드도 자동 생성.">Auto-save builds your vocabulary as you read. Flashcards are generated automatically.</p>
       </div>
     </div>
   </div>
@@ -536,8 +559,8 @@
 <!-- CALLOUT -->
 <section class="callout-section">
   <div class="section-inner reveal">
-    <p class="callout-text">&ldquo;Your reading time <span class="green">is</span> your study time.&rdquo;</p>
-    <p class="callout-sub">읽는 시간이 곧 공부 시간입니다.</p>
+    <p class="callout-text" data-en="&ldquo;Your reading time <span class='green'>is</span> your study time.&rdquo;" data-kr="&ldquo;읽는 시간이 <span class='green'>곧</span> 공부 시간.&rdquo;">&ldquo;Your reading time <span class="green">is</span> your study time.&rdquo;</p>
+    <p class="callout-sub" data-en="Two birds, one stone." data-kr="따로 공부할 필요 없습니다.">읽는 시간이 곧 공부 시간입니다.</p>
   </div>
 </section>
 
@@ -545,51 +568,44 @@
 <section id="features">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-label">Features</p>
-      <h2 class="section-title">Everything. Automatic.</h2>
-      <p class="section-desc">No manual flashcards. No word lists to maintain. ReadTap automates the tedious parts of vocabulary building.</p>
+      <p class="section-label" data-en="Features" data-kr="기능">Features</p>
+      <h2 class="section-title" data-en="Everything. Automatic." data-kr="전부. 자동으로.">Everything. Automatic.</h2>
+      <p class="section-desc" data-en="No manual flashcards. No word lists to maintain. ReadTap automates the tedious parts of vocabulary building." data-kr="플래시카드 직접 만들 필요 없습니다. 단어장 정리도 필요 없습니다. ReadTap이 귀찮은 건 다 자동으로 합니다.">No manual flashcards. No word lists to maintain. ReadTap automates the tedious parts of vocabulary building.</p>
     </div>
     <div class="features-grid">
       <div class="feature-card reveal">
         <div class="feature-icon">&#9889;</div>
         <div>
-          <h3>Auto-Save Vocabulary</h3>
-          <p>Every word you tap is saved with its meaning, context, and source book. Your word list builds itself while you read.</p>
+          <h3 data-en="Auto-Save Vocabulary" data-kr="자동 단어장 생성">Auto-Save Vocabulary</h3>
+          <p data-en="Every word you tap is saved with its meaning, context, and source book. Your word list builds itself while you read." data-kr="탭한 모든 단어가 뜻, 문맥, 출처 책과 함께 자동 저장됩니다. 읽는 동안 단어장이 알아서 만들어집니다.">Every word you tap is saved with its meaning, context, and source book. Your word list builds itself while you read.</p>
         </div>
       </div>
       <div class="feature-card reveal">
         <div class="feature-icon">&#127183;</div>
         <div>
-          <h3>Instant Flashcards</h3>
-          <p>Saved words become flashcards automatically. Swipe to review. Track mastery. No manual creation ever.</p>
+          <h3 data-en="Instant Flashcards" data-kr="플래시카드 자동 생성">Instant Flashcards</h3>
+          <p data-en="Saved words become flashcards automatically. Swipe to review. Track mastery. No manual creation ever." data-kr="저장된 단어가 바로 플래시카드가 됩니다. 스와이프로 복습하고 학습 진도를 추적하세요.">Saved words become flashcards automatically. Swipe to review. Track mastery. No manual creation ever.</p>
         </div>
       </div>
       <div class="feature-card reveal">
         <div class="feature-icon">&#128300;</div>
         <div>
-          <h3>Contextual Meanings</h3>
-          <p>Not just dictionary definitions. Understand what a word means in the sentence you're reading, with synonyms and antonyms.</p>
-        </div>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">&#128248;</div>
-        <div>
-          <h3>Image OCR Reader</h3>
-          <p>Scanned documents, textbook photos, screenshots. OCR recognizes text so you can tap and look up any word.</p>
+          <h3 data-en="Contextual Meanings" data-kr="문맥 속 의미">Contextual Meanings</h3>
+          <p data-en="Not just dictionary definitions. Understand what a word means in the sentence you're reading, with synonyms and antonyms." data-kr="단순한 사전 뜻이 아닌, 문장 속 진짜 의미를 보여줍니다. 동의어, 반의어까지 한 번에.">Not just dictionary definitions. Understand what a word means in the sentence you're reading, with synonyms and antonyms.</p>
         </div>
       </div>
       <div class="feature-card reveal">
         <div class="feature-icon">&#128293;</div>
         <div>
-          <h3>Reading Streak</h3>
-          <p>Track your daily reading habit. See words saved, pages read, and mastery progress on a beautiful calendar.</p>
+          <h3 data-en="Reading Streak" data-kr="데일리 스트릭">Reading Streak</h3>
+          <p data-en="Track your daily reading habit. See words saved, pages read, and mastery progress on a beautiful calendar." data-kr="매일 읽기 습관을 추적하세요. 저장한 단어, 읽은 페이지, 학습 진도를 캘린더에서 한눈에.">Track your daily reading habit. See words saved, pages read, and mastery progress on a beautiful calendar.</p>
         </div>
       </div>
       <div class="feature-card reveal">
         <div class="feature-icon">&#127912;</div>
         <div>
-          <h3>4 Beautiful Themes</h3>
-          <p>Studio, Paper, Dusk, and Mint. Make your library and reading experience feel uniquely yours.</p>
+          <h3 data-en="4 Beautiful Themes" data-kr="4가지 테마">4 Beautiful Themes</h3>
+          <p data-en="Studio, Paper, Dusk, and Mint. Make your library and reading experience feel uniquely yours." data-kr="Studio, Paper, Dusk, Mint. 나만의 분위기로 서재와 독서 경험을 꾸미세요.">Studio, Paper, Dusk, and Mint. Make your library and reading experience feel uniquely yours.</p>
         </div>
       </div>
     </div>
@@ -600,24 +616,24 @@
 <section class="support-section" id="support">
   <div class="section-inner">
     <div class="reveal">
-      <p class="section-label">Support & Privacy</p>
-      <h2 class="section-title">We're here to help.</h2>
+      <p class="section-label" data-en="Support & Privacy" data-kr="지원 & 개인정보">Support & Privacy</p>
+      <h2 class="section-title" data-en="We're here to help." data-kr="도움이 필요하신가요?">We're here to help.</h2>
     </div>
     <div class="support-grid">
       <div class="support-card reveal" id="support">
-        <h3>Contact Support</h3>
-        <p>Have a question, found a bug, or want to suggest a feature?</p>
+        <h3 data-en="Contact Support" data-kr="고객 지원">Contact Support</h3>
+        <p data-en="Have a question, found a bug, or want to suggest a feature?" data-kr="질문이 있거나, 버그를 발견했거나, 기능을 제안하고 싶으신가요?">Have a question, found a bug, or want to suggest a feature?</p>
         <p>Reach us at <a href="mailto:arpof@arpof.com">arpof@arpof.com</a></p>
-        <p>We typically respond within 24 hours.</p>
+        <p data-en="We typically respond within 24 hours." data-kr="보통 24시간 이내에 답변드립니다.">We typically respond within 24 hours.</p>
       </div>
       <div class="support-card reveal" id="privacy">
-        <h3>Privacy Policy</h3>
+        <h3 data-en="Privacy Policy" data-kr="개인정보 처리방침">Privacy Policy</h3>
         <ul class="privacy-list">
-          <li>Email is collected only for account authentication</li>
-          <li>Your vocabulary and reading data stay on your device</li>
-          <li>No third-party tracking, analytics, or advertising</li>
-          <li>Delete your account and all data anytime from Settings</li>
-          <li>We never sell, share, or monetize your data</li>
+          <li data-en="Email is collected only for account authentication" data-kr="이메일은 계정 인증 목적으로만 수집됩니다">Email is collected only for account authentication</li>
+          <li data-en="Your vocabulary and reading data stay on your device" data-kr="단어장과 독서 데이터는 기기에만 저장됩니다">Your vocabulary and reading data stay on your device</li>
+          <li data-en="No third-party tracking, analytics, or advertising" data-kr="서드파티 추적, 분석, 광고가 없습니다">No third-party tracking, analytics, or advertising</li>
+          <li data-en="Delete your account and all data anytime from Settings" data-kr="설정에서 언제든 계정과 모든 데이터를 삭제할 수 있습니다">Delete your account and all data anytime from Settings</li>
+          <li data-en="We never sell, share, or monetize your data" data-kr="데이터를 판매, 공유, 수익화하지 않습니다">We never sell, share, or monetize your data</li>
         </ul>
         <p style="margin-top: 12px; font-size: 12px; color: var(--ink-muted);">Effective: April 6, 2026</p>
       </div>
@@ -630,8 +646,9 @@
   <p>&copy; 2026 ReadTap. All rights reserved.</p>
 </footer>
 
-<!-- SCROLL REVEAL -->
+<!-- SCROLL REVEAL + LANG TOGGLE -->
 <script>
+  // Scroll reveal
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry, i) => {
       if (entry.isIntersecting) {
@@ -643,8 +660,31 @@
       }
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Language toggle
+  let currentLang = 'en';
+
+  function toggleLang() {
+    currentLang = currentLang === 'en' ? 'kr' : 'en';
+    const btn = document.querySelector('.lang-toggle');
+    btn.textContent = currentLang === 'en' ? 'KR' : 'EN';
+    document.documentElement.lang = currentLang === 'en' ? 'en' : 'ko';
+
+    document.querySelectorAll('[data-en][data-kr]').forEach(el => {
+      const text = el.getAttribute('data-' + currentLang);
+      if (text === '') {
+        el.style.display = 'none';
+        return;
+      }
+      el.style.display = '';
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        el.placeholder = text;
+      } else {
+        el.innerHTML = text;
+      }
+    });
+  }
 </script>
 
 </body>
